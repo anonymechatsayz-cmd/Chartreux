@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typographie */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  
+  /* Palette Principale - Noir pur et gris très foncé pour un contraste maximal */
+  --color-pub-bg: #050505;
+  --color-pub-surface: #111111;
+  --color-pub-surface-hover: #1A1A1A;
+  
+  /* Identité: Or lumineux */
+  --color-pub-gold: #D4AF37;
+  --color-pub-gold-muted: #856D22;
+  
+  /* Textes - Blanc pur et gris clair pour une parfaite lisibilité */
+  --color-pub-text: #FFFFFF;
+  --color-pub-muted: #A1A1AA;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Respect des préférences utilisateur pour l'accessibilité */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-pub-bg text-pub-text antialiased selection:bg-pub-gold selection:text-pub-bg;
+    overflow-x: hidden;
+  }
+
+  /* État de focus global pour la navigation au clavier */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-pub-gold ring-offset-2 ring-offset-pub-bg;
+  }
+}
+
+@layer utilities {
+  /* Effet filigrane éditorial (Editorial watermark limitant le re-render) */
+  .bg-text-watermark {
+    font-family: var(--font-display);
+    font-size: clamp(8rem, 20vw, 24rem);
+    line-height: 0.8;
+    position: absolute;
+    color: rgba(255, 255, 255, 0.015);
+    z-index: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+    will-change: transform;
+  }
+}
+
+/* Custom Scrollbar pour un ressenti premium */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-pub-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-pub-surface-hover);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-pub-gold-muted);
+}
+
+/* Inverser la couleur de l'icône calendrier sur input date pour thème sombre */
+::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.7;
+    cursor: pointer;
+}
+::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
